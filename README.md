@@ -7,7 +7,7 @@ A custom Home Assistant integration for the Fenix V24 heating system. Provides t
 - Automatic discovery of all heating zones
 - Temperature sensors for each zone (real-time, polled every ~30s)
 - Mode sensors showing current operating mode (Auto, Manual, Off, Antifreeze)
-- Mode selects to change each zone's mode, with the zone's comfort, eco, boost, manual and antifreeze temperatures, heating state and weekly schedule as attributes
+- Mode selects (`select.fenix_<zone>_mode`, shown as "Fenix <zone> Heating") to change each zone's mode, with the zone's comfort, eco, boost, manual and antifreeze temperatures, heating state and weekly schedule as attributes
 - A `fenix_v24.set_manual` service to hold a zone at its comfort, eco or boost temperature, or a given temperature
 - OAuth2 authentication with automatic token refresh
 - Configuration via Home Assistant UI (no YAML required)

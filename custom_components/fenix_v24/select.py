@@ -119,7 +119,9 @@ class FenixModeSelect(SelectEntity):
         self._device_id = device_id
         self._device: dict = {}
 
-        self._attr_name = f"Fenix {zone_label} Mode"
+        # "Heating" rather than "Mode" so it isn't confused with the read-only
+        # mode sensor. The entity ID (select.fenix_<zone>_mode) is unchanged.
+        self._attr_name = f"Fenix {zone_label} Heating"
         self._attr_unique_id = f"fenix_v24_{api.smarthome_id}_{zone_id}_mode_select"
         self._attr_icon = "mdi:thermostat"
         self._attr_current_option = None
