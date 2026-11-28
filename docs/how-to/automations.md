@@ -2,6 +2,46 @@
 
 Examples of using Fenix V24 sensors in Home Assistant automations.
 
+## Hold a Room at Its Eco Temperature for the Day
+
+`fenix_v24.set_manual` switches a zone to Manual at one of its own programme
+temperatures (`preset: comfort | eco | boost`, as set in the Fenix app) or at a
+given `temperature` in °C. Select **Auto** on the mode select to return the zone to its schedule.
+
+```yaml
+automation:
+  - alias: "Dans Office: not in use today"
+    trigger:
+      - platform: time
+        at: "00:00:00"
+    condition:
+      - condition: state
+        entity_id: calendar.dans_office_away
+        state: "on"
+    action:
+      - service: fenix_v24.set_manual
+        target:
+          entity_id: select.fenix_dans_office_mode
+        data:
+          preset: eco
+
+  - alias: "Dans Office: back to schedule"
+    trigger:
+      - platform: time
+        at: "23:59:00"
+    action:
+      - service: select.select_option
+        target:
+          entity_id: select.fenix_dans_office_mode
+        data:
+          option: Auto
+```
+
+Each mode select also has attributes for the zone's temperatures
+(`comfort_temperature`, `eco_temperature`, `boost_temperature`,
+`manual_temperature`, `antifreeze_temperature`), `heating`, `schedule_level`
+(the programme level right now) and `schedule` (the decoded weekly programme).
+
 ## Alert When Room is Off and Cold
 
 ```yaml

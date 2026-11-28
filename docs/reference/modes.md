@@ -2,15 +2,51 @@
 
 ## Mode Values
 
-| Raw Value | Mode Name    | Description                                    | Confirmed |
-|-----------|-------------|------------------------------------------------|-----------|
-| 0         | Manual      | Fixed temperature, ignores schedule (forced)   | Yes       |
-| 1         | Off         | Heating completely disabled                    | Yes       |
-| 2         | Antifreeze  | Frost protection only (~5°C, `consigne_hg`)    | Yes       |
-| 8         | Auto        | Following programmed schedule (timer)          | Yes       |
-| 11        | ?           | Unknown - needs testing                        |           |
-| 13        | ?           | Unknown - needs testing                        |           |
-| 15        | ?           | Unknown - needs testing                        |           |
+Confirmed on 2026-11-28 against Dan's Office (`C001-000`), by changing modes in the
+Fenix app and reading `/smarthome/read/`, and by pushing modes with
+`tools/fenix_probe.py` and checking the app.
+
+| Raw value | App mode | Reported or pushed | Behaviour |
+|-----------|----------|--------------------|-----------|
+| 1         | Off | both | Heating disabled |
+| 2         | Antifreeze (icicle) | both | Holds `consigne_hg` (5°C) |
+| 8         | Program (clock) | **push this** to follow the schedule; reported during a comfort or booster period | Follows `programme` |
+| 11        | Program (clock) | reported only, during an eco period (pushing `8` reads back as `11`) | Follows `programme` |
+| 15        | Manual (hand) | both | Holds `consigne_manuel`. Push `consigne_manuel` in the same request to set the temperature |
+| 0         | ? | sent by the integration's "Manual" option | **Not** the app's Manual. Effect unconfirmed, possibly forced comfort |
+| 13        | ? | not seen | Unknown |
+
+So any code that reads modes must treat both `8` and `11` as "Auto". The
+integration's `MODE_MAPPINGS` currently treats only `8` that way, and maps "Manual" to `0`
+instead of `15`.
+
+## Schedule levels
+
+The program switches between three temperatures, shown under the clock in the app.
+None of them is a mode in its own right:
+
+| App | Field | Example (Dans Office) |
+|-----|-------|------------------------|
+| Comfort (sun) | `consigne_confort` | 15.0°C |
+| Eco (moon) | `consigne_eco` | 10.5°C |
+| Booster | `consigne_boost` | 18.0°C |
+
+There is no separate "override" mode in the app: the booster is only a level within the schedule.
+
+## Programme encoding
+
+`programme` is 336 hex characters: 7 days (Monday first) × 48 half-hour slots.
+Each hex digit packs two 15-minute periods of 2 bits each, with the high bits first:
+`0` = eco, `1` = comfort, `3` = booster. So `5` is comfort for the whole half hour,
+`F` is booster for the whole half hour, and `4` is comfort followed by eco.
+
+Example: Dans Office, Tuesday: `0 55555555 FFFFFFFFFFFFFFFFFFF 5555 0…` means eco until 00:30,
+comfort 00:30–04:30, booster 04:30–14:00, comfort 14:00–16:00, then eco.
+
+## House-level fields
+
+`/smarthome/read/` also returns `holiday_mode`, `holiday_start` and `holiday_end`
+(unused here, untested), `general_mode` and `modes`.
 
 ## Mode Sensor Entity Names
 

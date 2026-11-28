@@ -107,8 +107,14 @@ Changes the operating mode or temperature setpoint for a device.
 | query[id_device]      | Device ID (e.g. `C006-005`)          | Always   |
 | query[gv_mode]        | Target mode number                   | Always   |
 | query[nv_mode]        | Target mode number (same as gv_mode) | Always   |
-| query[consigne_manuel]| Manual temperature setpoint          | Mode 15  |
-| query[consigne_hg]    | Antifreeze temperature setpoint      | Mode 13  |
+| query[consigne_manuel]| Manual temperature setpoint          | Optional with mode 15 |
+| query[consigne_hg]    | Antifreeze temperature setpoint      | Untested |
+
+**Response on success:** `{"code": {"code": "8", "key": "OK_SET", "value": "Insert / update success"}, "data": {}}`
+
+Confirmed 2026-11-28: `gv_mode=15` plus `consigne_manuel` puts the room into the app's Manual
+mode at that temperature in one request, and the app shows the change straight away. `gv_mode=8`
+returns the room to its schedule. See [modes.md](modes.md) for the values.
 
 ---
 
@@ -125,6 +131,11 @@ Values returned by `/smarthome/read/`:
 | `consigne_confort`| Comfort mode setpoint    | Tenths of °F    | `590` (59.0°F = 15.0°C)  |
 | `consigne_eco`    | Eco mode setpoint        | Tenths of °F    | `554` (55.4°F = 13.0°C)  |
 | `consigne_hg`     | Antifreeze setpoint      | Tenths of °F    | `410` (41.0°F = 5.0°C)   |
+| `consigne_boost`  | Booster schedule level   | Tenths of °F    | `644` (18.0°C)           |
+| `time_boost`      | Boost duration           | Seconds         | `7200`                   |
+| `bit_override`    | Override flag            | `0`/`1`         | `0` (never seen set)     |
+| `heating_up`      | Currently calling for heat | `0`/`1`       | `1`                      |
+| `programme`       | Weekly schedule          | 336 hex chars   | see [modes.md](modes.md) |
 | `min_set_point`   | Minimum allowed temp     | Tenths of °F    | `410` (41.0°F = 5.0°C)   |
 | `max_set_point`   | Maximum allowed temp     | Tenths of °F    | `986` (98.6°F = 37.0°C)  |
 

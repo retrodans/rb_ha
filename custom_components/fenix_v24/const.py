@@ -24,14 +24,33 @@ API_LANGUAGE = "en_GB"
 # The Fenix V24 API returns temperature in tenths of degrees Fahrenheit
 TEMP_DIVISOR = 10.0
 
-# Operating mode mappings (confirmed by testing against live API)
-# API value -> human-readable name
+# Operating modes, confirmed against the live API on 2026-11-28
+# (see docs/reference/modes.md).
+MODE_AUTO = "8"
+MODE_MANUAL = "15"
+
+# Reported API value -> human-readable name. The thermostat reports "8" during
+# comfort/booster periods of its programme and "11" during eco periods; both
+# mean it is following its schedule.
 MODE_MAPPINGS = {
-    "0": "Manual",
     "1": "Off",
     "2": "Antifreeze",
     "8": "Auto",
+    "11": "Auto",
+    MODE_MANUAL: "Manual",
 }
 
-# Reverse mapping for setting modes: human-readable name -> API value
-MODE_NAME_TO_VALUE = {name: value for value, name in MODE_MAPPINGS.items()}
+# Human-readable name -> API value to push when setting a mode
+MODE_NAME_TO_VALUE = {
+    "Manual": MODE_MANUAL,
+    "Off": "1",
+    "Antifreeze": "2",
+    "Auto": MODE_AUTO,
+}
+
+# Presets for the set_manual service -> device field holding that temperature
+PRESET_FIELDS = {
+    "comfort": "consigne_confort",
+    "eco": "consigne_eco",
+    "boost": "consigne_boost",
+}

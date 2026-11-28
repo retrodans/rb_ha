@@ -20,7 +20,7 @@ class FenixModeSensor(SensorEntity):
     """Mode sensor entity for a Fenix V24 heating zone.
 
     This sensor displays the current operating mode for a specific heating zone.
-    Modes include: Off, Auto, Manual, Eco, Antifreeze.
+    Modes include: Off, Auto, Manual, Antifreeze.
 
     Attributes:
         _api: FenixV24API client for API communication
@@ -87,7 +87,8 @@ class FenixModeSensor(SensorEntity):
 
         Note:
             The Fenix V24 API returns mode as 'nv_mode' (new value mode).
-            Mode values: 0=Manual, 1=Off, 2=Antifreeze, 8=Auto.
+            Mode values: 1=Off, 2=Antifreeze, 8 or 11=Auto, 15=Manual
+            (see docs/reference/modes.md).
 
             This is a synchronous function that runs in Home Assistant's
             executor thread pool to avoid blocking the event loop.

@@ -1,1 +1,32 @@
 # Fenix V24 Custom Services
+set_manual:
+  name: Set manual
+  description: >-
+    Switch a zone to Manual and hold either one of its programme temperatures
+    (comfort, eco or boost, as set in the Fenix app) or a given temperature.
+    Use the mode select's Auto option to return the zone to its schedule.
+  target:
+    entity:
+      integration: fenix_v24
+      domain: select
+  fields:
+    preset:
+      name: Preset
+      description: Hold the zone's own comfort, eco or boost temperature. Use this or temperature, not both.
+      example: eco
+      selector:
+        select:
+          options:
+            - comfort
+            - eco
+            - boost
+    temperature:
+      name: Temperature
+      description: Hold this temperature in °C. Use this or preset, not both.
+      example: 18
+      selector:
+        number:
+          min: 5
+          max: 37
+          step: 0.5
+          unit_of_measurement: "°C"

@@ -177,12 +177,16 @@ class FenixV24API:
             _LOGGER.error(f"Failed to get zone data: {response.status_code}")
             return []
 
-    def set_mode(self, device_id: str, mode_value: str) -> bool:
+    def set_mode(
+        self, device_id: str, mode_value: str, manual_setpoint: str | None = None
+    ) -> bool:
         """Set the operating mode for a device.
 
         Args:
             device_id: Device ID (e.g., "C001-000")
-            mode_value: Mode value as string ("0"=Manual, "1"=Off, "2"=Antifreeze, "8"=Auto)
+            mode_value: Mode value as string ("15"=Manual, "1"=Off, "2"=Antifreeze, "8"=Auto)
+            manual_setpoint: Optional manual temperature in API units (tenths of °F),
+                sent as consigne_manuel in the same request. Used with mode "15".
 
         Returns:
             bool: True if successful, False otherwise
@@ -205,8 +209,13 @@ class FenixV24API:
             "query[gv_mode]": mode_value,
             "query[nv_mode]": mode_value,
         }
+        if manual_setpoint is not None:
+            data["query[consigne_manuel]"] = str(manual_setpoint)
 
-        _LOGGER.info(f"Setting mode {mode_value} for device {device_id}")
+        _LOGGER.info(
+            f"Setting mode {mode_value} for device {device_id}"
+            + (f" (consigne_manuel={manual_setpoint})" if manual_setpoint is not None else "")
+        )
 
         try:
             response = requests.post(url, data=data, headers=headers, timeout=API_TIMEOUT)
