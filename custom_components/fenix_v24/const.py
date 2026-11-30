@@ -29,14 +29,15 @@ TEMP_DIVISOR = 10.0
 MODE_AUTO = "8"
 MODE_MANUAL = "15"
 
-# Reported API value -> human-readable name. The thermostat reports "8" during
-# comfort/booster periods of its programme and "11" during eco periods; both
-# mean it is following its schedule.
+# Reported API value -> human-readable name. While following its programme the
+# thermostat reports "8" in comfort periods, "11" in eco periods and "16" in
+# boost periods; all three mean Auto.
 MODE_MAPPINGS = {
     "1": "Off",
     "2": "Antifreeze",
     "8": "Auto",
     "11": "Auto",
+    "16": "Auto",
     MODE_MANUAL: "Manual",
 }
 

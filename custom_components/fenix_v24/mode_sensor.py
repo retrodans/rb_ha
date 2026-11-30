@@ -87,7 +87,7 @@ class FenixModeSensor(SensorEntity):
 
         Note:
             The Fenix V24 API returns mode as 'nv_mode' (new value mode).
-            Mode values: 1=Off, 2=Antifreeze, 8 or 11=Auto, 15=Manual
+            Mode values: 1=Off, 2=Antifreeze, 8/11/16=Auto, 15=Manual
             (see docs/reference/modes.md).
 
             This is a synchronous function that runs in Home Assistant's

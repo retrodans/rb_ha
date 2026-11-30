@@ -10,15 +10,15 @@ Fenix app and reading `/smarthome/read/`, and by pushing modes with
 |-----------|----------|--------------------|-----------|
 | 1         | Off | both | Heating disabled |
 | 2         | Antifreeze (icicle) | both | Holds `consigne_hg` (5°C) |
-| 8         | Program (clock) | **push this** to follow the schedule; reported during a comfort or booster period | Follows `programme` |
+| 8         | Program (clock) | **push this** to follow the schedule; reported during a comfort period | Follows `programme` |
 | 11        | Program (clock) | reported only, during an eco period (pushing `8` reads back as `11`) | Follows `programme` |
+| 16        | Program (clock) | reported only, during a boost period (seen 2026-11-30, Shivs Office) | Follows `programme` |
 | 15        | Manual (hand) | both | Holds `consigne_manuel`. Push `consigne_manuel` in the same request to set the temperature |
 | 0         | ? | sent by the integration's "Manual" option | **Not** the app's Manual. Effect unconfirmed, possibly forced comfort |
 | 13        | ? | not seen | Unknown |
 
-So any code that reads modes must treat both `8` and `11` as "Auto". The
-integration's `MODE_MAPPINGS` currently treats only `8` that way, and maps "Manual" to `0`
-instead of `15`.
+So any code that reads modes must treat `8`, `11` and `16` as "Auto", as the
+integration's `MODE_MAPPINGS` does. Manual is `15`; the integration never sends `0`.
 
 ## Schedule levels
 

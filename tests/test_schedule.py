@@ -112,9 +112,11 @@ class TestLevelAt:
 
 @pytest.mark.unit
 class TestModeMappings:
-    def test_both_programme_values_read_as_auto(self):
+    def test_all_programme_values_read_as_auto(self):
+        # comfort, eco and boost periods of the programme
         assert const.MODE_MAPPINGS["8"] == "Auto"
         assert const.MODE_MAPPINGS["11"] == "Auto"
+        assert const.MODE_MAPPINGS["16"] == "Auto"
 
     def test_manual_is_15_not_0(self):
         assert const.MODE_MAPPINGS["15"] == "Manual"
