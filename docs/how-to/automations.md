@@ -39,7 +39,7 @@ automation:
 
 Each mode select also has attributes for the zone's temperatures
 (`comfort_temperature`, `eco_temperature`, `boost_temperature`,
-`manual_temperature`, `antifreeze_temperature`), `heating`, `schedule_level`
+`manual_temperature`, `antifreeze_temperature`), `heating`, `rated_power` (the heater's rated watts), `schedule_level`
 (the programme level right now) and `schedule` (the decoded weekly programme).
 
 ## Alert When Room is Off and Cold

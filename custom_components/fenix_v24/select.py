@@ -50,6 +50,14 @@ SET_MANUAL_SCHEMA = vol.All(
     cv.has_at_least_one_key(ATTR_PRESET, ATTR_TEMPERATURE),
 )
 
+def _int_or_none(value) -> int | None:
+    """Parse an API number such as "450", or None if it isn't one."""
+    try:
+        return int(float(value))
+    except (TypeError, ValueError):
+        return None
+
+
 # Device field -> attribute name for temperatures exposed in °C
 TEMPERATURE_ATTRIBUTES = {
     "consigne_confort": "comfort_temperature",
@@ -142,6 +150,8 @@ class FenixModeSelect(SelectEntity):
             "device_id": self._device_id,
             "raw_mode": str(dev.get("nv_mode")),
             "heating": str(dev.get("heating_up")) == "1",
+            # The heater's rated power in watts (Fenix "puissance_app"), for energy estimates
+            "rated_power": _int_or_none(dev.get("puissance_app")),
         }
         for field, name in TEMPERATURE_ATTRIBUTES.items():
             attrs[name] = api_to_celsius(dev.get(field))
